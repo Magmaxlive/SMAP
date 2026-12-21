@@ -1,0 +1,51 @@
+'use client'
+import { useState } from "react"
+import Link from "next/link"
+import { Menu,X } from "lucide-react"
+import { cartLinks, PageLinks } from "@/data/HeaderLinks"
+import Image from "next/image"
+
+const Navbar = () => {
+    const [drawerOpen,setDrawerOpen] = useState(false)
+    const toggleNavbar = () => {
+        setDrawerOpen((prev)=>!prev)
+    }
+  return (
+    <div className='sticky backdrop-blur-lg z-50 top-0 bg-paper px-8 py-3 tablet:py-8 border-b border-line'>
+        <div className="max-w-7xl mx-auto flex justify-between items-center">
+            <div className="hidden tablet:flex gap-4">
+                {PageLinks.map((i)=>(
+                    <Link key={i.label} href={i.link} className="capitalize hover:underline underline-offset-8 font-medium" >{i.label}</Link>
+                ))}
+            </div>
+
+            <div className="relative tablet:absolute tablet:left-1/2 tablet:-translate-x-1/2 w-24 h-12 md:h-14">
+                <Image
+                    src="/images/smap_logo.png"
+                    alt="SMAP logo"
+                    fill
+                    className="object-contain"
+                    priority
+                />
+            </div>
+
+             <div className="flex items-center gap-4">
+                {cartLinks.map((i)=>(
+                    <Link key={i.label} href={i.link} className="capitalize md:flex hidden font-medium" >{i.label}</Link>
+                ))}
+                <Link href='/cart' className="capitalize font-medium">cart <span className="inline-flex min-w-5 h-5 bg-black ml-1 justify-center text-xs items-center rounded-full text-paper">0</span></Link>
+                <div className="flex items-center tablet:hidden">
+                    <button onClick={toggleNavbar} className="text-black font-bold cursor-pointer">
+                        {drawerOpen ? <X size={18} />
+                            : <Menu size={18} />
+                        }
+                    </button>
+                </div>
+            </div>
+        </div>
+      
+    </div>
+  )
+}
+
+export default Navbar
