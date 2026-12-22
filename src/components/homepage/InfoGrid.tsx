@@ -27,7 +27,7 @@ const Items:InfoProps[] = [
 
 const InfoGrid = () => {
   return (
-    <div className="py-3 px-8">
+    <div className="py-3 pb-10 px-8">
   <div className="max-w-7xl mx-auto grid grid-cols-2 md:grid-cols-4 border-t border-line">
     {Items.map((i, index) => (
       <div
