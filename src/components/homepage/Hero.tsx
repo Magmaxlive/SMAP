@@ -1,4 +1,5 @@
 import DarkButton from "../common/DarkButton"
+import LightButton from "../common/LightButton"
 
 
 const Content = {
@@ -23,8 +24,9 @@ const Hero = () => {
                         {Content.paragraph}
                     </p>
 
-                    <div className="flex gap-3 items-end">
+                    <div className="flex flex-wrap gap-3 items-end">
                         <DarkButton label="shop the collection" link="/#shop" />
+                        <LightButton label="the material" link="/#material"/>
                     </div>
                 </div>
             </div>
