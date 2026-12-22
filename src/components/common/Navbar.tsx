@@ -31,9 +31,9 @@ const Navbar = () => {
 
              <div className="flex items-center gap-4">
                 {cartLinks.map((i)=>(
-                    <Link key={i.label} href={i.link} className="capitalize md:flex hidden font-medium" >{i.label}</Link>
+                    <Link key={i.label} href={i.link} className="capitalize sm:flex hidden font-medium hover:underline underline-offset-8" >{i.label}</Link>
                 ))}
-                <Link href='/cart' className="capitalize font-medium">cart <span className="inline-flex min-w-5 h-5 bg-black ml-1 justify-center text-xs items-center rounded-full text-paper">0</span></Link>
+                <Link href='/cart' className="capitalize font-medium hover:underline underline-offset-8">cart <span className="inline-flex min-w-5 h-5 bg-black ml-1 justify-center text-xs items-center rounded-full text-paper">0</span></Link>
                 <div className="flex items-center tablet:hidden">
                     <button onClick={toggleNavbar} className="text-black font-bold cursor-pointer">
                         {drawerOpen ? <X size={18} />
@@ -42,7 +42,28 @@ const Navbar = () => {
                     </button>
                 </div>
             </div>
+
         </div>
+
+        {drawerOpen && 
+                <div className="absolute right-0 z-20 w-full tablet:hidden flex flex-col gap-2 p-8 bg-paper">
+                    <ul className="flex flex-col gap-2">
+                        {PageLinks.map((i,index)=>(
+                            <li key={index}>
+                                <Link href={i.link} className="font-semibold text-lg capitalize hover:underline underline-offset-6">{i.label}</Link>
+                            </li>
+                        ))}
+                    </ul>
+
+                    <ul className="flex flex-col gap-2 sm:hidden">
+                        {cartLinks.map((i,index)=>(
+                            <li key={index}>
+                                <Link href={i.link} className="font-semibold text-lg capitalize hover:underline underline-offset-6">{i.label}</Link>
+                            </li>
+                        ))}
+                    </ul>
+                </div>
+            }
       
     </div>
   )
