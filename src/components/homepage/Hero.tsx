@@ -27,7 +27,7 @@ const Hero = () => {
                 </div>
 
                 {/* paragraph and buttons */}
-                <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 tablet:mt-4">
+                <div className="grid grid-cols-1  gap-6 tablet:mt-4">
                     <p className="text-ink max-w-md">
                         {Content.paragraph}
                     </p>
