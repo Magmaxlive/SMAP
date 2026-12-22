@@ -1,3 +1,4 @@
+import BelieveSection from "@/components/homepage/BelieveSection";
 import Hero from "@/components/homepage/Hero";
 import InfoGrid from "@/components/homepage/InfoGrid";
 import MovingItems from "@/components/homepage/MovingItems";
@@ -13,6 +14,7 @@ export default function Home() {
       <Hero/>
       <InfoGrid/>
       <MovingItems items={items}/>
+      <BelieveSection/>
     </div>
   );
 }
