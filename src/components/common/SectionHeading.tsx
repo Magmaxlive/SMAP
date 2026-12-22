@@ -1,15 +1,17 @@
 import React from 'react'
-import ScrollRevealText from './ScrollRevealText'
+import ScrollRevealText, { type HeadingTag } from './ScrollRevealText'
+import type { ReactNode } from 'react'
 
 type Props = {
     eyebrow? : string,
-    title? : string,
-    reveal? : boolean
+    title? :  ReactNode ,
+    reveal? : boolean,
+    as? : HeadingTag
 }
 
-const titleClass = "font-display font-black text-4xl sm:text-5xl tablet:text-7xl tracking-tighter text-ink leading-tight"
+const titleClass = "font-display font-black text-4xl sm:text-5xl tablet:text-7xl tracking-tighter text-ink leading-none"
 
-const SectionHeading = ({eyebrow,title,reveal = false}:Props) => {
+const SectionHeading = ({eyebrow,title,reveal = false,as: Tag = 'h2'}:Props) => {
   return (
     <div className='flex flex-col items-start gap-4'>
         {eyebrow &&
@@ -18,8 +20,8 @@ const SectionHeading = ({eyebrow,title,reveal = false}:Props) => {
 
         {title && (
             reveal
-            ? <ScrollRevealText text={title} className={titleClass} />
-            : <h2 className={titleClass}>{title}</h2>
+            ? <ScrollRevealText as={Tag} className={titleClass}>{title}</ScrollRevealText>
+            : <Tag className={titleClass}>{title}</Tag>
         )}
         
     </div>
