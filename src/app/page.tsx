@@ -1,5 +1,6 @@
 import BelieveSection from "@/components/homepage/BelieveSection";
 import CollectionSection from "@/components/homepage/CollectionSection";
+import GallerySection from "@/components/homepage/GallerySection";
 import Hero from "@/components/homepage/Hero";
 import HowItWorksSection from "@/components/homepage/HowItWorksSection";
 import InfoGrid from "@/components/homepage/InfoGrid";
@@ -23,6 +24,7 @@ export default function Home() {
       <TheCollections/>
       <MaterialSection/>
       <HowItWorksSection/>
+      <GallerySection/>
     </div>
   );
 }
