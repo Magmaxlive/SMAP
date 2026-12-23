@@ -9,11 +9,12 @@ type Props = {
     as? : HeadingTag,
     titleColor? : string,
     eyebrowColor? : string,
+    capitalize?:boolean,
 }
 
 
-const SectionHeading = ({eyebrow,title,reveal = false,as: Tag = 'h2',titleColor='text-ink',eyebrowColor='text-muted'}:Props) => {
-    const titleClass = `font-display font-black text-[clamp(2.25rem,8vw,4.5rem)] tracking-tighter ${titleColor} leading-none`
+const SectionHeading = ({eyebrow,title,reveal = false,as: Tag = 'h2',titleColor='text-ink',eyebrowColor='text-muted',capitalize=true}:Props) => {
+    const titleClass = `font-display font-black text-[clamp(2.5rem,8vw,4.7rem)] tracking-tighter ${titleColor} ${capitalize && 'capitalize'} leading-none`
   return (
     <div className='flex flex-col items-start gap-4'>
         {eyebrow &&

@@ -34,9 +34,9 @@ const CollectionSection = () => {
   return (
     <div className='py-15 px-8 overflow-x-clip'>
         <div className="max-w-7xl mx-auto flex flex-col gap-10">
-            <div className="flex flex-col tablet:flex-row justify-between gap-4">
+            <div className="flex flex-col lg:flex-row justify-between gap-4">
                 <SectionHeading title={<>Made for <br /> where you are now.</>} />
-                <p className=" text-ink tablet:self-end">Four collections for four kinds of moving.<br/> Pick the one that sounds like your week.</p>
+                <p className=" text-ink lg:self-end">Four collections for four kinds of moving.<br/> Pick the one that sounds like your week.</p>
             </div>
 
             <div className="hidden md:block">

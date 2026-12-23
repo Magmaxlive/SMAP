@@ -21,6 +21,7 @@ const BelieveSection = () => {
     <div className='py-15 px-8'>
         <div className="max-w-7xl mx-auto flex flex-col gap-10">
             <SectionHeading  eyebrow='What we believe'
+            capitalize={false}
             title="Your furniture should move with you, not hold you back. Beautiful things don't have to last forever. They just need to make life better right now."
             reveal />
 
