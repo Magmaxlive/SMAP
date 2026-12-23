@@ -24,8 +24,9 @@ const Navbar = () => {
                     src="/images/smap_logo.png"
                     alt="SMAP logo"
                     fill
+                    sizes="96px"
                     className="object-contain"
-                    priority
+                    preload
                 />
             </div>
 

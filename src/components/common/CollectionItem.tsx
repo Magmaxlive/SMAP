@@ -117,18 +117,19 @@ export const CollectionItemMobile = ({items}:{items:ItemsProps[]}) => {
         {items.map((i)=>(
             <Link key={i.title} href={i.link} className="flex flex-col gap-4 group">
                 <div className="flex justify-between">
-                    <h3 className="font-bold font-display text-3xl text-ink capitalize">{i.title}</h3>
+                    <h3 className="font-bold font-display text-2xl text-ink capitalize">{i.title}</h3>
                     <div className=' p-2.5 rounded-full border border-line transition-colors duration-300 group-hover:bg-ink group-hover:text-paper'>
                         <MoveRight className='transition-transform duration-300 group-hover:-rotate-45' size={18} />
                     </div>
                 </div>
                 {i.image &&
-                  <div className="relative aspect-[5/4]">
+                  <div className="relative aspect-[6/4]">
                   <Image
                           key={i.title}
                           src={i.image}
                           alt=""
                           fill
+                          sizes="100vw"
                           className='object-cover'
                         />
                 </div>

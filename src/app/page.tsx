@@ -3,6 +3,7 @@ import CollectionSection from "@/components/homepage/CollectionSection";
 import Hero from "@/components/homepage/Hero";
 import InfoGrid from "@/components/homepage/InfoGrid";
 import MovingItems from "@/components/homepage/MovingItems";
+import TheCollections from "@/components/homepage/TheCollections";
 import Image from "next/image";
 
 const items = [
@@ -17,6 +18,7 @@ export default function Home() {
       <MovingItems items={items}/>
       <BelieveSection/>
       <CollectionSection/>
+      <TheCollections/>
     </div>
   );
 }

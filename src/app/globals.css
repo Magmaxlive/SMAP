@@ -22,12 +22,15 @@
  --color-muted: #6F6B66;
  --color-kraft: #B8895A;
  --color-mint: #73D8C9;
+ --color-yellow : #F2D461;
+ --color-blue : #56B4E5;
  --color-line: rgba(26, 24, 24, .14);
 }
 
 body {
   font-family: var(--font-body);
   background-color: var(--color-paper);
+  color: var(--color-ink);
 }
 
 @keyframes marquee {
