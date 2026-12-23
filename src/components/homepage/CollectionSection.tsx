@@ -1,6 +1,6 @@
 import React from 'react'
 import SectionHeading from '../common/SectionHeading'
-import CollectionItem from '../common/CollectionItem'
+import CollectionItem, { CollectionItemMobile } from '../common/CollectionItem'
 
 const collections = [
     {
@@ -41,6 +41,10 @@ const CollectionSection = () => {
 
             <div className="hidden md:block">
                 <CollectionItem Items={collections} />
+            </div>
+
+            <div className="md:hidden">
+                <CollectionItemMobile items={collections} />
             </div>
             
         </div>

@@ -9,7 +9,7 @@ type Props = {
     as? : HeadingTag
 }
 
-const titleClass = "font-display font-black text-4xl sm:text-5xl tablet:text-7xl tracking-tighter text-ink leading-none"
+const titleClass = "font-display font-black text-4xl sm:text-5xl tablet:text-6xl lg:text-7xl tracking-tighter text-ink leading-none"
 
 const SectionHeading = ({eyebrow,title,reveal = false,as: Tag = 'h2'}:Props) => {
   return (

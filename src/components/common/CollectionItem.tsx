@@ -6,7 +6,7 @@ import { MoveRight } from 'lucide-react'
 import Image from 'next/image'
 import { motion, useMotionValue, useSpring, useTransform } from 'motion/react'
 
-interface ItemsProps{
+export interface ItemsProps{
     title : string
     description : string
     image?: string
@@ -106,6 +106,36 @@ const CollectionItem = ({Items}:{Items:ItemsProps[]}) => {
                 </motion.div>
             </div>
         </motion.div>
+    </div>
+  )
+}
+
+
+export const CollectionItemMobile = ({items}:{items:ItemsProps[]}) => {
+  return (
+    <div className='border-t border-ink py-5 flex flex-col gap-10'>
+        {items.map((i)=>(
+            <Link key={i.title} href={i.link} className="flex flex-col gap-4 group">
+                <div className="flex justify-between">
+                    <h3 className="font-bold font-display text-3xl text-ink capitalize">{i.title}</h3>
+                    <div className=' p-2.5 rounded-full border border-line transition-colors duration-300 group-hover:bg-ink group-hover:text-paper'>
+                        <MoveRight className='transition-transform duration-300 group-hover:-rotate-45' size={18} />
+                    </div>
+                </div>
+                {i.image &&
+                  <div className="relative aspect-[5/4]">
+                  <Image
+                          key={i.title}
+                          src={i.image}
+                          alt=""
+                          fill
+                          className='object-cover'
+                        />
+                </div>
+                }
+            </Link>
+        ))}
+      
     </div>
   )
 }
