@@ -6,16 +6,18 @@ type Props = {
     eyebrow? : string,
     title? :  ReactNode ,
     reveal? : boolean,
-    as? : HeadingTag
+    as? : HeadingTag,
+    titleColor? : string,
+    eyebrowColor? : string,
 }
 
-const titleClass = "font-display font-black text-4xl sm:text-5xl tablet:text-6xl lg:text-7xl tracking-tighter text-ink leading-none"
 
-const SectionHeading = ({eyebrow,title,reveal = false,as: Tag = 'h2'}:Props) => {
+const SectionHeading = ({eyebrow,title,reveal = false,as: Tag = 'h2',titleColor='text-ink',eyebrowColor='text-muted'}:Props) => {
+    const titleClass = `font-display font-black text-[clamp(2.25rem,8vw,4.5rem)] tracking-tighter ${titleColor} leading-none`
   return (
     <div className='flex flex-col items-start gap-4'>
         {eyebrow &&
-            <h4 className="font-semibold text-xs uppercase text-muted tracking-wider">{eyebrow}</h4>
+            <h4 className={`font-semibold text-xs uppercase ${eyebrowColor} tracking-wider`}>{eyebrow}</h4>
         }
 
         {title && (
