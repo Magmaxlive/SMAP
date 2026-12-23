@@ -4,6 +4,7 @@ import GallerySection from "@/components/homepage/GallerySection";
 import Hero from "@/components/homepage/Hero";
 import HowItWorksSection from "@/components/homepage/HowItWorksSection";
 import InfoGrid from "@/components/homepage/InfoGrid";
+import LastBannerSection from "@/components/homepage/LastBannerSection";
 import MaterialSection from "@/components/homepage/MaterialSection";
 import MovingItems from "@/components/homepage/MovingItems";
 import TheCollections from "@/components/homepage/TheCollections";
@@ -25,6 +26,7 @@ export default function Home() {
       <MaterialSection/>
       <HowItWorksSection/>
       <GallerySection/>
+      <LastBannerSection/>
     </div>
   );
 }
