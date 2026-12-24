@@ -10,7 +10,7 @@ interface ImageBannerProps {
 const ImageBanner = ({item}:{item:ImageBannerProps}) => {
   return (
     <div
-      className='relative flex flex-col min-h-[60vh] lg:min-h-[80vh] justify-end bg-cover px-8 py-15 bg-center bg-no-repeat'
+      className='relative flex flex-col min-h-110 tablet:min-h-140 lg:min-h-160 justify-end bg-cover px-8 py-15 bg-center bg-no-repeat'
       style={{backgroundImage:`url(${item.image})`}}
     >
         {/* dark fade from the bottom so the white text stays readable over bright parts of the photo */}
