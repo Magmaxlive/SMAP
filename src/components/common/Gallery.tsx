@@ -11,7 +11,7 @@ export interface GalleryProps{
 const Gallery = ({items}:{items:GalleryProps[]}) => {
   return (
     // -mx-3 px-3 pt-4: room so the tilted corners aren't cut off by the scroll area, without shifting the alignment
-    <div className="flex gap-8 overflow-x-auto pt-4 pb-6 -mx-3 px-3 snap-x
+    <div className="flex gap-8 overflow-x-auto pt-4 pb-6 snap-x
                     [scrollbar-width:thin] [scrollbar-color:var(--color-muted)_transparent]">
       {items.map((i, index)=>(
         <figure key={i.image} className="flex flex-col items-start gap-3 shrink-0 snap-start">

@@ -74,7 +74,7 @@ const Footer = () => {
             {/* second section */}
 
             <div className="flex border-t border-line pt-8 justify-between flex-wrap gap-8">
-                <p className="text-muted text-sm max-w-sm">
+                <p className="text-muted text-sm max-w-xs">
                   {content.paragraph}
                 </p>
 
