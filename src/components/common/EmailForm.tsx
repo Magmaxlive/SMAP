@@ -61,7 +61,7 @@ const EmailForm = () => {
                 <button
                     type="submit"
                     disabled={!canSubmit || isSubmitting}
-                    className='bg-black text-white px-4 py-2 cursor-pointer'>
+                    className='bg-black text-white px-4 py-2 font-medium tracking-wide cursor-pointer'>
                 
                 {isSubmitting ? 'Subscribing' : 'Subscribe'}
 
