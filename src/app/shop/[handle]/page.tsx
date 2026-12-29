@@ -61,6 +61,21 @@ function productJsonLd(product: Product) {
   }
 }
 
+function breadcrumbJsonLd(product: Product) {
+  const { siteUrl } = getPublicConfig()
+  // Matches the visible breadcrumb and the URL: /shop/[handle]
+  const trail = [
+    { name: 'Home', url: siteUrl },
+    { name: 'Shop', url: `${siteUrl}/shop` },
+    { name: product.title, url: `${siteUrl}/shop/${product.handle}` },
+  ]
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: trail.map((t, i) => ({ '@type': 'ListItem', position: i + 1, name: t.name, item: t.url })),
+  }
+}
+
 export default async function ProductPage({ params }: PageProps<'/shop/[handle]'>) {
   const { handle } = await params
   const product = await getProduct(handle)
@@ -71,7 +86,9 @@ export default async function ProductPage({ params }: PageProps<'/shop/[handle]'
       <script
         type="application/ld+json"
         // Escape "<" so product text can't close the script tag
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(productJsonLd(product)).replace(/</g, '\\u003c') }}
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify([productJsonLd(product), breadcrumbJsonLd(product)]).replace(/</g, '\\u003c'),
+        }}
       />
       <ProductDetail product={product} />
     </>

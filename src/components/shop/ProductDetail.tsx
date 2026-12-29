@@ -8,6 +8,9 @@ import ProductGallery from './ProductGallery'
 import ColorSwatches from './ColorSwatches'
 import QuantityStepper from './QuantityStepper'
 import AddToCartButton from './AddToCartButton'
+import ProductPerks from './ProductPerks'
+import ProductFaqs from './ProductFaqs'
+import Breadcrumbs from '../common/Breadcrumbs'
 import { useCart } from '@/context/CartContext'
 
 const COLOR_PARAM = 'color'
@@ -72,7 +75,18 @@ const ProductDetail = ({ product }: { product: Product }) => {
   const collection = product.collections[0]
 
   return (
-    <div className="py-15 px-8">
+    <>
+   
+    <div className="pt-8 pb-15 px-8">
+      <div className="max-w-7xl mx-auto mb-8">
+        <Breadcrumbs
+          items={[
+            { label: 'shop', link: '/shop' },
+            { label: product.title },
+          ]}
+        />
+      </div>
+
       <div className="max-w-7xl mx-auto grid grid-cols-1 tablet:grid-cols-2 gap-12">
         <div className="tablet:sticky tablet:top-32 tablet:self-start">
           <ProductGallery media={media} index={galleryIndex} onIndexChange={setGalleryIndex} title={product.title} />
@@ -80,14 +94,17 @@ const ProductDetail = ({ product }: { product: Product }) => {
 
         <div className="flex flex-col gap-8">
           <div className="flex flex-col gap-4">
-            {collection && (
+            {/* eyebrow: the product's collection (falls back to its material) */}
+            {collection ? (
               <Link
                 href={`/collections/${collection.handle}`}
                 className="uppercase text-xs text-muted tracking-wider font-semibold hover:text-ink w-fit"
               >
                 {collection.title}
               </Link>
-            )}
+            ) : product.productType ? (
+              <span className="uppercase text-xs text-muted tracking-wider font-semibold">{product.productType}</span>
+            ) : null}
             <h1 className="font-display font-black text-[clamp(2.75rem,6vw,4.7rem)] leading-none tracking-tighter">
               {product.title}
               <span className="text-kraft">.</span>
@@ -126,6 +143,8 @@ const ProductDetail = ({ product }: { product: Product }) => {
             <AddToCartButton variant={variant} quantity={quantity} onAdded={() => setQuantity(1)} />
           </div>
 
+          
+
           {product.descriptionHtml && (
             <div
               className="text-ink max-w-prose [&_p]:mb-4 [&_ul]:list-disc [&_ul]:pl-5 [&_ul]:mb-4 [&_ol]:list-decimal [&_ol]:pl-5 [&_a]:underline [&_strong]:font-semibold [&_h2]:font-display [&_h2]:text-2xl [&_h2]:font-bold [&_h2]:mb-3 [&_h3]:font-semibold [&_h3]:mb-2"
@@ -146,7 +165,24 @@ const ProductDetail = ({ product }: { product: Product }) => {
           )}
         </div>
       </div>
+
+      
     </div>
+
+    {/* full-width perks row under the gallery + details grid */}
+      <div className="px-8 py-15 bg-paper-2">
+          <div className="max-w-7xl mx-auto">
+        <ProductPerks />
+      </div>
+      </div>
+      
+
+      <div className="px-8 py-15">
+        <div className="max-w-7xl mx-auto">
+          <ProductFaqs />
+        </div>
+      </div>
+     </>
   )
 }
 
