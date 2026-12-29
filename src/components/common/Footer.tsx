@@ -61,7 +61,7 @@ const content = {
 
 const Footer = () => {
   return (
-    <div className='pt-20 pb-8 px-8'>
+    <div className='pt-20 pb-8 px-8 border-t border-line'>
         <div className="max-w-7xl mx-auto flex flex-col gap-10">
             <div className="flex justify-between flex-wrap gap-8">
                 <SectionHeading title={<>Moving soon?<br/>So are we.</>}  />
