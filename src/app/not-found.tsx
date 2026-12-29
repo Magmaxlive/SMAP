@@ -12,7 +12,7 @@ const notFound = () => {
             <div className="flex flex-col gap-3 justify-center items-center">
                 <h3 className="uppercase text-xs text-muted tracking-wider font-semibold">Error 404 · Page not found</h3>
                 <h1 className="font-display font-black text-[clamp(8rem,20vw,13rem)] leading-none tracking-tighter">404<span className="text-kraft">.</span></h1>
-                <p className="font-medium text-muted text-lg max-w-sm">This page came apart at the flute. Let's get you back to something sturdier.</p>
+                <p className="font-medium text-muted text-lg max-w-sm">This page came apart at the flute. Let&apos;s get you back to something sturdier.</p>
             </div>
 
             <div className="flex flex-wrap justify-center items-center gap-3">

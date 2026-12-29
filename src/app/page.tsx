@@ -8,13 +8,24 @@ import LastBannerSection from "@/components/homepage/LastBannerSection";
 import MaterialSection from "@/components/homepage/MaterialSection";
 import MovingItems from "@/components/homepage/MovingItems";
 import TheCollections from "@/components/homepage/TheCollections";
-import Image from "next/image";
+import { getProducts } from "@/lib/shopify/products";
 
 const items = [
   'effortless','joy','movement','urban living','playful','practical','lightness'
 ]
 
-export default function Home() {
+// Safety net only; Shopify webhooks refresh the product carousel
+export const revalidate = 3600;
+
+// Products tagged "badge:…" in Shopify (e.g. badge:new) come first in the carousel
+const NEW_ARRIVALS = 8;
+
+export default async function Home() {
+  const products = await getProducts();
+  const featured = [...products]
+    .sort((a, b) => Number(b.tags.some((t) => t.startsWith('badge:'))) - Number(a.tags.some((t) => t.startsWith('badge:'))))
+    .slice(0, NEW_ARRIVALS);
+
   return (
     <div>
       <Hero/>
@@ -22,7 +33,7 @@ export default function Home() {
       <MovingItems items={items}/>
       <BelieveSection/>
       <CollectionSection/>
-      <TheCollections/>
+      <TheCollections products={featured}/>
       <MaterialSection/>
       <HowItWorksSection/>
       <GallerySection/>

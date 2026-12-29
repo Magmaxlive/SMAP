@@ -1,12 +1,16 @@
 'use client'
-import { useState } from "react"
+import { useCallback, useState } from "react"
 import Link from "next/link"
-import { Menu,X } from "lucide-react"
+import { Menu,X,Search } from "lucide-react"
 import { cartLinks, PageLinks } from "@/data/HeaderLinks"
 import Image from "next/image"
+import CartButton from "@/components/shop/CartButton"
+import SearchModal from "@/components/shop/SearchModal"
 
 const Navbar = () => {
     const [drawerOpen,setDrawerOpen] = useState(false)
+    const [searchOpen,setSearchOpen] = useState(false)
+    const closeSearch = useCallback(() => setSearchOpen(false), [])
     const toggleNavbar = () => {
         setDrawerOpen((prev)=>!prev)
     }
@@ -34,7 +38,10 @@ const Navbar = () => {
                 {cartLinks.map((i)=>(
                     <Link key={i.label} href={i.link} className="capitalize sm:flex hidden font-medium hover:underline underline-offset-8" >{i.label}</Link>
                 ))}
-                <Link href='/cart' className="capitalize font-medium hover:underline underline-offset-8">cart <span className="inline-flex min-w-5 h-5 bg-black ml-1 justify-center text-xs items-center rounded-full text-paper">0</span></Link>
+                <button type="button" onClick={() => setSearchOpen(true)} aria-label="Search products" className="cursor-pointer">
+                    <Search size={18} />
+                </button>
+                <CartButton />
                 <div className="flex items-center tablet:hidden">
                     <button onClick={toggleNavbar} className="text-black font-bold cursor-pointer">
                         {drawerOpen ? <X size={18} />
@@ -65,7 +72,8 @@ const Navbar = () => {
                     </ul>
                 </div>
             }
-      
+
+        <SearchModal open={searchOpen} onClose={closeSearch} />
     </div>
   )
 }

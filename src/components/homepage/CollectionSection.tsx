@@ -2,30 +2,31 @@ import React from 'react'
 import SectionHeading from '../common/SectionHeading'
 import CollectionItem, { CollectionItemMobile } from '../common/CollectionItem'
 
+// Links go to Shopify collections with these handles; create them in Shopify admin
 const collections = [
     {
         title : 'students',
         description : "I don't want heavy things. I just need what works right now.",
         image:'/images/student.webp',
-        link : '/shop'
+        link : '/collections/students'
     },
     {
         title : 'young families',
         description : "Kids outgrow everything. I need things that adapt.",
-        link : '/shop',
+        link : '/collections/young-families',
         image:'/images/parent.webp',
     },
     {
         title : 'renters',
         description : "I need fun things that fit my vibe, not boring rental furniture.",
         image:'/images/renter.webp',
-        link : '/shop'
+        link : '/collections/renters'
     },
     {
         title : 'workspace',
         description : "My workspace moves with me. Today here, tomorrow anywhere",
         image:'/images/workspace.webp',
-        link : '/shop'
+        link : '/collections/workspace'
     },
 ]
 
