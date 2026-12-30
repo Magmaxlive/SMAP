@@ -14,6 +14,8 @@ import Breadcrumbs from '../common/Breadcrumbs'
 import { useCart } from '@/context/CartContext'
 
 const COLOR_PARAM = 'color'
+// Set by links on collection pages (/shop/x?collection=seating) so the breadcrumb can show the way back
+export const COLLECTION_PARAM = 'collection'
 
 function defaultVariant(product: Product): Variant | null {
   return product.variants.find((v) => v.availableForSale) ?? product.variants[0] ?? null
@@ -33,15 +35,22 @@ const ProductDetail = ({ product }: { product: Product }) => {
   const [selectedColor, setSelectedColor] = useState<string | null>(() => defaultVariant(product)?.color ?? null)
   const [galleryIndex, setGalleryIndex] = useState(0)
   const [quantity, setQuantity] = useState(1)
+  const [fromCollection, setFromCollection] = useState<{ handle: string; title: string } | null>(null)
 
-  // Pages are static, so the ?color= param is applied after hydration (shared links still work)
+  // Pages are static, so URL params are applied after hydration (shared links still work)
   useEffect(() => {
-    const wanted = new URLSearchParams(window.location.search).get(COLOR_PARAM)
-    if (!wanted) return
-    const match = product.colors.find((c) => c.name.toLowerCase() === wanted.toLowerCase())
+    const params = new URLSearchParams(window.location.search)
+
+    const wanted = params.get(COLOR_PARAM)
+    const color = wanted ? product.colors.find((c) => c.name.toLowerCase() === wanted.toLowerCase()) : undefined
     // eslint-disable-next-line react-hooks/set-state-in-effect -- one-off sync from the URL on mount
-    if (match) setSelectedColor(match.name)
-  }, [product.colors])
+    if (color) setSelectedColor(color.name)
+
+    // Only trust ?collection= if the product really is in that collection (gives us its title too)
+    const handle = params.get(COLLECTION_PARAM)
+    const collection = handle ? product.collections.find((c) => c.handle === handle) : undefined
+    if (collection) setFromCollection(collection)
+  }, [product.colors, product.collections])
 
   const variant = useMemo(
     () =>
@@ -80,10 +89,15 @@ const ProductDetail = ({ product }: { product: Product }) => {
     <div className="pt-8 pb-15 px-8">
       <div className="max-w-7xl mx-auto mb-8">
         <Breadcrumbs
-          items={[
-            { label: 'shop', link: '/shop' },
-            { label: product.title },
-          ]}
+          items={
+            fromCollection
+              ? [
+                  { label: 'collections', link: '/collections' },
+                  { label: fromCollection.title, link: `/collections/${fromCollection.handle}` },
+                  { label: product.title },
+                ]
+              : [{ label: 'shop', link: '/shop' }, { label: product.title }]
+          }
         />
       </div>
 

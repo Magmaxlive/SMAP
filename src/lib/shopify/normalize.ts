@@ -69,6 +69,7 @@ export type RawCollection = {
   id: string
   handle: string
   title: string
+  description: string
   descriptionHtml: string
   seo: { title: string | null; description: string | null }
   image: RawImage | null
@@ -177,6 +178,7 @@ export function normalizeCollection(c: RawCollection): Collection {
     id: c.id,
     handle: c.handle,
     title: c.title,
+    description: c.description,
     descriptionHtml: c.descriptionHtml,
     seo: { title: c.seo.title || null, description: c.seo.description || null },
     image: normalizeImage(c.image, c.title),

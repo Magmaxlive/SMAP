@@ -40,6 +40,7 @@ export type Collection = {
   id: string
   handle: string
   title: string
+  description: string // plain text
   descriptionHtml: string
   seo: { title: string | null; description: string | null }
   image: ImageMedia | null

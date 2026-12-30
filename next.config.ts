@@ -6,6 +6,8 @@ const nextConfig: NextConfig = {
   images: {
     // Product, collection and swatch images come from Shopify's CDN
     remotePatterns: [{ protocol: "https", hostname: "cdn.shopify.com" }],
+    // 75 is the default; 90 is allowed for large banners with fine texture (PageBanner)
+    qualities: [75, 90],
   },
   async redirects() {
     // /admin → the store's Shopify admin (it redirects on to admin.shopify.com)

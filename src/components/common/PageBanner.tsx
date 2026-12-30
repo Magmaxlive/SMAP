@@ -1,6 +1,8 @@
 import React, { Fragment } from 'react'
 import Link from 'next/link'
+import Image from 'next/image'
 import type { ReactNode } from 'react'
+
 
 interface Breadcrumbs{
     label : string
@@ -14,10 +16,18 @@ interface BannerProps{
     bgImage? : string
 }
 
-const PageBanner = ({title,description,breadCrumbs}:BannerProps) => {
+const PageBanner = ({title,description,breadCrumbs,bgImage='/images/honeycomb.webp'}:BannerProps) => {
   return (
-    <div className='bg-ink py-10 px-8'>
-        <div className="max-w-7xl mx-auto flex flex-col justify-between gap-8">
+    <div className='relative overflow-hidden bg-ink py-10 px-8'>
+        {/* background photo, cropped to fill, with a dark overlay so the white text stays readable */}
+        {bgImage && (
+            <>
+                <Image src={bgImage} alt='' fill sizes='100vw' quality={90} preload className='object-cover' />
+                <div aria-hidden className='absolute inset-0 bg-ink/85' />
+            </>
+        )}
+
+        <div className="relative max-w-7xl mx-auto flex flex-col justify-between gap-8">
             <div className="flex flex-wrap gap-2 font-medium">
                 <Link href='/' className='text-white/70 capitalize hover:text-white'>home</Link>
 
@@ -37,7 +47,7 @@ const PageBanner = ({title,description,breadCrumbs}:BannerProps) => {
            
             <div className="flex flex-col gap-4">
             {/* title */}
-                <div className="font-black font-display text-[clamp(3rem,7vw,6rem)] leading-none tracking-tighter text-white">
+                <div className="font-black font-display text-[clamp(3rem,7vw,6rem)] capitalize leading-none tracking-tighter text-white">
                 {title}
                 </div>
 

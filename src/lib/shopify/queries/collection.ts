@@ -5,6 +5,7 @@ const COLLECTION_FIELDS = /* GraphQL */ `
     id
     handle
     title
+    description
     descriptionHtml
     seo { title description }
     image { url altText width height }

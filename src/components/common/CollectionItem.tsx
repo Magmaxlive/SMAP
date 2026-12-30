@@ -72,7 +72,7 @@ const CollectionItem = ({Items}:{Items:ItemsProps[]}) => {
                     </span>
                 </div>
 
-                <p className='col-span-2 order-last md:col-span-1 md:order-none max-w-[250px] tablet:max-w-md'>&ldquo;{i.description}&rdquo;</p>
+                <p className='col-span-2 order-last md:col-span-1 md:order-none max-w-[250px] tablet:max-w-md'>{i.description && <>&ldquo;{i.description}&rdquo;</>}</p>
 
                 <div className='justify-self-end p-3 rounded-full border border-line transition-colors duration-300 group-hover:bg-ink group-hover:text-paper'>
                     <MoveRight className='transition-transform duration-300 group-hover:-rotate-45' />

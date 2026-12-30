@@ -16,7 +16,14 @@ export const cardImage = (product: Product) => {
   return first?.type === 'image' ? first : (product.variants.find((v) => v.image)?.image ?? null)
 }
 
-const ProductCard = ({ product, sizes }: { product: Product; sizes?: string }) => {
+type Props = {
+  product: Product
+  sizes?: string
+  /** When the card is shown on a collection page, so the product page breadcrumb can link back to it */
+  collectionHandle?: string
+}
+
+const ProductCard = ({ product, sizes, collectionHandle }: Props) => {
   const [hoverColor, setHoverColor] = useState<string | null>(null)
 
   const hoverImage = hoverColor ? product.variants.find((v) => v.color === hoverColor)?.image : null
@@ -26,7 +33,10 @@ const ProductCard = ({ product, sizes }: { product: Product; sizes?: string }) =
   const soldOut = product.variants.every((v) => !v.availableForSale)
 
   return (
-    <Link href={`/shop/${product.handle}`} className="flex flex-col gap-2 group">
+    <Link
+      href={`/shop/${product.handle}${collectionHandle ? `?collection=${encodeURIComponent(collectionHandle)}` : ''}`}
+      className="flex flex-col gap-2 group"
+    >
       <div className="relative aspect-[4/5] bg-paper-2 overflow-hidden">
         {image && (
           <Image
