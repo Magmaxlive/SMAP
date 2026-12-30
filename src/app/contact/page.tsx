@@ -24,7 +24,7 @@ const page = () => {
                 {contact.map((i)=>{
                   const icon = i.icon;
                   return(
-                    <ContactCard icon={icon} title={i.title} content={i.content} link={i.link} />
+                    <ContactCard key={i.title} icon={icon} title={i.title} content={i.content} link={i.link} />
                   )
                 })}
               </div>
