@@ -1,10 +1,8 @@
 import React from 'react'
-import SectionHeading from './SectionHeading'
 import EmailForm from './EmailForm'
 import Link from 'next/link'
 import Image from 'next/image'
 import { getCollections } from '@/lib/shopify/products'
-import { title } from 'process'
 
 const content = {
   paragraph : 'SMAP makes flat-packed furniture from printed corrugated and honeycomb board. Light to carry, easy to love, and gentle on the planet.',
@@ -49,10 +47,10 @@ const Footer = async () => {
   .filter((c) => c.handle !== 'frontpage')
   .map((c) => ({title : c.title, link : `/collections/${c.handle}`}))
   return (
-    <div className='pt-20 pb-8 px-8 border-t border-line'>
+    <div className='pt-15 pb-8 px-8 border-t border-line'>
         <div className="max-w-7xl mx-auto flex flex-col gap-10">
             <div className="flex justify-between flex-wrap gap-8">
-                <SectionHeading title={<>Moving soon?<br/>So are we.</>}  />
+                <h2 className="font-display font-black text-[clamp(2rem,5vw,3.25rem)] tracking-tighter leading-none text-ink">Moving soon?<br/>So are we.</h2>
                 <div className="flex flex-col gap-4">
                   <span className="text-xs uppercase tracking-wider font-semibold text-muted">New pieces and restocks, about once a month Email address</span>
                   <EmailForm/>
