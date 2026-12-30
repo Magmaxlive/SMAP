@@ -1,7 +1,7 @@
 import type { Metadata } from 'next'
 import PageBanner from '@/components/common/PageBanner'
-import ProductGrid from '@/components/shop/ProductGrid'
-import { getProducts } from '@/lib/shopify/products'
+import ShopCatalog from '@/components/shop/ShopCatalog'
+import { getCollections, getProducts } from '@/lib/shopify/products'
 
 // Safety net only; webhooks (/api/revalidate) refresh this page as soon as Shopify changes
 export const revalidate = 3600
@@ -12,7 +12,10 @@ export const metadata: Metadata = {
 }
 
 export default async function ShopPage() {
-  const products = await getProducts()
+  const [products, collections] = await Promise.all([getProducts(), getCollections()])
+  const filterCollections = collections
+    .filter((c) => c.handle !== 'frontpage')
+    .map((c) => ({ handle: c.handle, title: c.title }))
 
   return (
     <div>
@@ -23,7 +26,7 @@ export default async function ShopPage() {
       />
       <div className="py-15 px-8">
         <div className="max-w-7xl mx-auto">
-          <ProductGrid products={products} />
+          <ShopCatalog products={products} collections={filterCollections} />
         </div>
       </div>
     </div>
