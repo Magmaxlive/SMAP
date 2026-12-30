@@ -6,9 +6,11 @@ import {
   CART_LINES_ADD,
   CART_LINES_REMOVE,
   CART_LINES_UPDATE,
+  CART_SET_COUNTRY,
   GET_CART,
   GET_VARIANT_STOCK,
 } from './queries/cart'
+import { SHOP_COUNTRY } from './config'
 import { storefrontFetch } from './storefront'
 import type { Cart } from './types'
 
@@ -33,8 +35,17 @@ function unwrap(payload: CartPayload): Cart {
 type LineInput = { merchandiseId: string; quantity: number }
 
 export async function createCart(lines: LineInput[] = []): Promise<Cart> {
-  const data = await storefrontFetch<{ cartCreate: CartPayload }>(CART_CREATE, { lines })
+  const data = await storefrontFetch<{ cartCreate: CartPayload }>(CART_CREATE, { lines, country: SHOP_COUNTRY })
   return unwrap(data.cartCreate)
+}
+
+/** Moves a cart into the shop's market (e.g. one saved before the store currency changed). */
+export async function setCartCountry(cartId: string): Promise<Cart> {
+  const data = await storefrontFetch<{ cartBuyerIdentityUpdate: CartPayload }>(CART_SET_COUNTRY, {
+    cartId,
+    country: SHOP_COUNTRY,
+  })
+  return unwrap(data.cartBuyerIdentityUpdate)
 }
 
 /** Returns null if the cart has expired or been checked out. */

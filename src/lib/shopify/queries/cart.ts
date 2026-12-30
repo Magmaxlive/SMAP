@@ -5,6 +5,7 @@ export const CART_FIELDS = /* GraphQL */ `
     id
     checkoutUrl
     totalQuantity
+    buyerIdentity { countryCode }
     cost { subtotalAmount { amount currencyCode } }
     lines(first: 100) {
       nodes {
@@ -31,14 +32,21 @@ const USER_ERRORS = 'userErrors { field message code }'
 
 export const CART_CREATE = /* GraphQL */ `
   ${CART_FIELDS}
-  mutation CartCreate($lines: [CartLineInput!]) {
-    cartCreate(input: { lines: $lines }) { cart { ...CartFields } ${USER_ERRORS} }
+  mutation CartCreate($lines: [CartLineInput!], $country: CountryCode) {
+    cartCreate(input: { lines: $lines, buyerIdentity: { countryCode: $country } }) { cart { ...CartFields } ${USER_ERRORS} }
   }
 `
 
 export const GET_CART = /* GraphQL */ `
   ${CART_FIELDS}
   query GetCart($id: ID!) { cart(id: $id) { ...CartFields } }
+`
+
+export const CART_SET_COUNTRY = /* GraphQL */ `
+  ${CART_FIELDS}
+  mutation CartSetCountry($cartId: ID!, $country: CountryCode!) {
+    cartBuyerIdentityUpdate(cartId: $cartId, buyerIdentity: { countryCode: $country }) { cart { ...CartFields } ${USER_ERRORS} }
+  }
 `
 
 export const CART_LINES_ADD = /* GraphQL */ `

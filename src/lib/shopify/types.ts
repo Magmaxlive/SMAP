@@ -64,6 +64,7 @@ export type Cart = {
   lines: CartLine[]
   subtotal: Money
   totalQuantity: number
+  countryCode: string | null
 }
 
 export type SearchResult = {

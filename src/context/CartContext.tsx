@@ -7,8 +7,10 @@ import {
   createCart,
   getCart,
   removeCartLines,
+  setCartCountry,
   updateCartLines,
 } from '@/lib/shopify/cart'
+import { SHOP_COUNTRY } from '@/lib/shopify/config'
 import type { Cart } from '@/lib/shopify/types'
 
 const STORAGE_KEY = 'smap_cart_id'
@@ -50,6 +52,8 @@ export function CartProvider({ children }: { children: ReactNode }) {
     const id = localStorage.getItem(STORAGE_KEY)
     if (!id) return
     getCart(id)
+      // A cart from another market (e.g. saved before the store currency changed) shows everything as sold out
+      .then((c) => (c && c.countryCode !== SHOP_COUNTRY ? setCartCountry(c.id) : c))
       .then((c) => setCart(c))
       .catch((e) => console.error('[cart] restore failed', e))
   }, [setCart])

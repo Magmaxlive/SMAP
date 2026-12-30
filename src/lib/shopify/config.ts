@@ -6,6 +6,10 @@ import { z } from 'zod'
 // Shopify supports each API version for about a year. Bump this every few quarters.
 export const API_VERSION = process.env.NEXT_PUBLIC_SHOPIFY_API_VERSION || '2026-10'
 
+// Country every cart is priced and sold in. It must be in an active Shopify market, or Shopify
+// reports everything as sold out in that cart.
+export const SHOP_COUNTRY = process.env.NEXT_PUBLIC_SHOPIFY_COUNTRY || 'NZ'
+
 const publicSchema = z.object({
   storeDomain: z
     .string({ error: 'NEXT_PUBLIC_SHOPIFY_STORE_DOMAIN is missing' })

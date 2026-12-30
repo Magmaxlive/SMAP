@@ -202,6 +202,7 @@ export type RawCart = {
   id: string
   checkoutUrl: string
   totalQuantity: number
+  buyerIdentity: { countryCode: string | null }
   cost: { subtotalAmount: Money }
   lines: {
     nodes: {
@@ -250,6 +251,7 @@ export function normalizeCart(c: RawCart): Cart {
     lines,
     subtotal: c.cost.subtotalAmount,
     totalQuantity: c.totalQuantity,
+    countryCode: c.buyerIdentity?.countryCode ?? null,
   }
 }
 
@@ -276,5 +278,10 @@ export function normalizeSearchResult(p: RawSearchProduct): SearchResult {
 // ---------- Formatting ----------
 
 export function formatMoney({ amount, currencyCode }: Money): string {
-  return new Intl.NumberFormat('en', { style: 'currency', currency: currencyCode }).format(Number(amount))
+  // "NZ$ 399.00": a non-breaking space after the symbol, so the two never split across lines
+  return new Intl.NumberFormat('en', { style: 'currency', currency: currencyCode })
+    .formatToParts(Number(amount))
+    .map((p) => (p.type === 'currency' ? `${p.value} ` : p.value))
+    .join('')
+    .replace(/ +/g, ' ')
 }
