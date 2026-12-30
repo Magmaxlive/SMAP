@@ -38,7 +38,7 @@ export default async function CollectionPage({ params }: PageProps<'/collections
       />
       <div className="py-15 px-8">
         <div className="max-w-7xl mx-auto">
-          <ProductGrid products={collection.products} collectionHandle={collection.handle} empty="Nothing in this collection yet." />
+          <ProductGrid products={collection.products} collectionHandle={collection.handle} empty="Sorry, nothing in this collection yet." />
         </div>
       </div>
     </div>

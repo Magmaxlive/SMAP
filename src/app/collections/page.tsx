@@ -30,7 +30,7 @@ export default async function CollectionsPage() {
             <div className="grid grid-cols-1 sm:grid-cols-2 tablet:grid-cols-3 gap-x-6 gap-y-10">
               {collections.map((c) => (
                 <Link key={c.id} href={`/collections/${c.handle}`} className="flex flex-col gap-3 group">
-                  <div className="relative aspect-[4/5] bg-paper-2 overflow-hidden">
+                  <div className="relative aspect-square bg-paper-2 overflow-hidden">
                     {c.image && (
                       <Image
                         src={c.image.url}
