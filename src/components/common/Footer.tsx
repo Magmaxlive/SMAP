@@ -3,28 +3,12 @@ import SectionHeading from './SectionHeading'
 import EmailForm from './EmailForm'
 import Link from 'next/link'
 import Image from 'next/image'
+import { getCollections } from '@/lib/shopify/products'
+import { title } from 'process'
 
 const content = {
   paragraph : 'SMAP makes flat-packed furniture from printed corrugated and honeycomb board. Light to carry, easy to love, and gentle on the planet.',
 
-  shoplinks : [
-    {
-      title : 'students',
-      link : '/shop'
-    },
-    {
-      title : 'young families',
-      link : '/shop'
-    },
-    {
-      title : 'renters',
-      link : '/shop'
-    },
-    {
-      title : 'workspace',
-      link : '/shop'
-    }
-  ],
 
   aboutlinks : [
     {
@@ -59,7 +43,11 @@ const content = {
   ]
 }
 
-const Footer = () => {
+const Footer = async () => {
+  const collections = await getCollections()
+  const shopLinks = collections
+  .filter((c) => c.handle !== 'frontpage')
+  .map((c) => ({title : c.title, link : `/collections/${c.handle}`}))
   return (
     <div className='pt-20 pb-8 px-8 border-t border-line'>
         <div className="max-w-7xl mx-auto flex flex-col gap-10">
@@ -85,7 +73,7 @@ const Footer = () => {
                   </span>
 
                   <ul className="flex flex-col gap-2">
-                    {content.shoplinks.map((i)=>(
+                    {shopLinks.map((i)=>(
                       <li key={i.title} className='capitalize hover:underline underline-offset-4 text-sm'><Link href={i.link}>{i.title}</Link></li>
                     ))}
                   </ul>

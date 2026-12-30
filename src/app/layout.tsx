@@ -4,6 +4,8 @@ import { Bricolage_Grotesque } from "next/font/google";
 import "./globals.css";
 import Navbar from "@/components/common/Navbar";
 import Footer from "@/components/common/Footer";
+import { CartProvider } from "@/context/CartContext";
+import CartDrawer from "@/components/shop/CartDrawer";
 
 const display = Bricolage_Grotesque({
   subsets: ["latin"],
@@ -24,9 +26,12 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       suppressHydrationWarning
     >
       <body className="min-h-full flex flex-col">
-        <Navbar/>
-        {children}
-        <Footer/>
+        <CartProvider>
+          <Navbar/>
+          {children}
+          <Footer/>
+          <CartDrawer/>
+        </CartProvider>
       </body>
     </html>
   );
