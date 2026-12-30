@@ -13,8 +13,10 @@ import type { Collection, CollectionWithProducts, Product } from './types'
 // /api/revalidate refreshes them when Shopify sends a webhook. REVALIDATE_SECONDS is the
 // safety net if a webhook is missed. Fetches inside unstable_cache aren't cached on their own.
 
-const PAGE_SIZE = 100
-const MAX_PAGES = 10 // hard limit: 1,000 products / collections
+// Shopify charges the requested cost up front (roughly 8 points per product here), so smaller pages
+// throttle less when a build renders many pages at once. MAX_PAGES keeps the total the same.
+const PAGE_SIZE = 50
+const MAX_PAGES = 20 // hard limit: 1,000 products / collections
 
 type PageInfo = { hasNextPage: boolean; endCursor: string | null }
 type Connection<T> = { nodes: T[]; pageInfo: PageInfo }

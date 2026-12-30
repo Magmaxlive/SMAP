@@ -60,16 +60,44 @@ export async function getAdminToken(): Promise<string> {
 
 // ---- GraphQL ----
 
-type GraphQLResponse<T> = { data?: T; errors?: { message: string; extensions?: { code?: string } }[] }
+type ThrottleStatus = { maximumAvailable: number; currentlyAvailable: number; restoreRate: number }
+type GraphQLResponse<T> = {
+  data?: T
+  errors?: { message: string; extensions?: { code?: string } }[]
+  extensions?: { cost?: { requestedQueryCost?: number; throttleStatus?: ThrottleStatus } }
+}
 
 const sleep = (ms: number) => new Promise((r) => setTimeout(r, ms))
+
+// Builds render many pages at once, so throttling is expected there: wait and retry a few times
+const MAX_THROTTLE_RETRIES = 6
+
+/**
+ * How long until Shopify's points bucket holds enough for this query again.
+ * Shopify charges the requested cost up front and refills restoreRate points a second.
+ */
+function throttleDelay(json: GraphQLResponse<unknown> | null, attempt: number): number {
+  const cost = json?.extensions?.cost
+  const status = cost?.throttleStatus
+  const needed =
+    status && cost.requestedQueryCost
+      ? Math.ceil(((cost.requestedQueryCost - status.currentlyAvailable) / status.restoreRate) * 1000)
+      : 1000 * 2 ** attempt
+  // Jitter so pages that were throttled together don't all retry in the same instant
+  return Math.min(Math.max(needed, 1000), 20_000) + Math.random() * 1000
+}
 
 /**
  * POST a query to the Admin GraphQL API.
  * Not cached on its own: callers in products.ts wrap it in unstable_cache with tags.
- * Retries once on an expired/revoked token and once on throttling.
+ * Retries once on an expired/revoked token, and up to MAX_THROTTLE_RETRIES times when throttled.
  */
-export async function adminFetch<T>(query: string, variables?: Record<string, unknown>, attempt = 0): Promise<T> {
+export async function adminFetch<T>(
+  query: string,
+  variables?: Record<string, unknown>,
+  attempt = 0,
+  tokenRetried = false,
+): Promise<T> {
   const { storeDomain } = getPublicConfig()
 
   const res = await fetch(`https://${storeDomain}/admin/api/${API_VERSION}/graphql.json`, {
@@ -78,21 +106,23 @@ export async function adminFetch<T>(query: string, variables?: Record<string, un
     body: JSON.stringify({ query, variables }),
   })
 
-  if (res.status === 401 && attempt === 0) {
+  if (res.status === 401 && !tokenRetried) {
     token = null
-    return adminFetch<T>(query, variables, attempt + 1)
+    return adminFetch<T>(query, variables, attempt, true)
   }
-  if (res.status === 429 && attempt === 0) {
-    await sleep(1000)
-    return adminFetch<T>(query, variables, attempt + 1)
+  if (res.status === 429 && attempt < MAX_THROTTLE_RETRIES) {
+    const retryAfter = Number(res.headers.get('Retry-After'))
+    await sleep(retryAfter > 0 ? retryAfter * 1000 : throttleDelay(null, attempt))
+    return adminFetch<T>(query, variables, attempt + 1, tokenRetried)
   }
   if (!res.ok) throw new Error(`Shopify Admin API ${res.status}: ${await res.text()}`)
 
   const json = (await res.json()) as GraphQLResponse<T>
   if (json.errors?.length) {
-    if (attempt === 0 && json.errors.some((e) => e.extensions?.code === 'THROTTLED')) {
-      await sleep(1000)
-      return adminFetch<T>(query, variables, attempt + 1)
+    const throttled = json.errors.some((e) => e.extensions?.code === 'THROTTLED')
+    if (throttled && attempt < MAX_THROTTLE_RETRIES) {
+      await sleep(throttleDelay(json, attempt))
+      return adminFetch<T>(query, variables, attempt + 1, tokenRetried)
     }
     throw new Error(`Shopify Admin API: ${json.errors.map((e) => e.message).join('; ')}`)
   }
