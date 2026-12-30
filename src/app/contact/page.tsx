@@ -1,8 +1,9 @@
-import ContactCard from '@/components/common/ContactCard'
-import ContactFormSection from '@/components/common/ContactFormSection'
+import ContactCard from '@/components/contactPage/ContactCard'
+import ContactFormSection from '@/components/contactPage/ContactFormSection'
 import PageBanner from '@/components/common/PageBanner'
 import { contact } from '@/data/ContactData'
 import React from 'react'
+import LocationSection from '@/components/contactPage/LocationSection'
 
 
 const page = () => {
@@ -32,6 +33,9 @@ const page = () => {
 
             {/* form section */}
             <ContactFormSection/>
+
+            {/* location section */}
+            <LocationSection/>
       
     </div>
   )
