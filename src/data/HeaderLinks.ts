@@ -25,6 +25,6 @@ export const PageLinks : links [] = [
 export const cartLinks : links [] = [
     {
         label : 'how it works',
-        link : '/how-it-works'
+        link : '/#how-it-works'
     }
 ]

@@ -9,6 +9,10 @@ const nextConfig: NextConfig = {
     // 75 is the default; 90 is allowed for large banners with fine texture (PageBanner)
     qualities: [75, 90],
   },
+  // The contact email attaches the logo from public/, which isn't in the server function by default
+  outputFileTracingIncludes: {
+    "/api/contact": ["./public/images/smap_logo.png"],
+  },
   async redirects() {
     // /admin → the store's Shopify admin (it redirects on to admin.shopify.com)
     return storeDomain

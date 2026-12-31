@@ -10,7 +10,7 @@ const contents = {
 
 const MaterialSection = () => {
   return (
-    <div className='py-20 px-8 bg-ink'>
+    <div id='material' className='py-20 px-8 bg-ink scroll-mt-22'>
         <div className="max-w-7xl mx-auto grid grid-cols-1 tablet:grid-cols-2 gap-12">
             <div className="relative aspect-video tablet:aspect-[4/5] tablet:sticky tablet:top-32 tablet:self-start">
                 <Image src='/images/honeycomb.webp' fill alt='honeycomb' className='absolute object-cover' />

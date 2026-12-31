@@ -11,7 +11,7 @@ const content = {
   aboutlinks : [
     {
       title : 'since 1968',
-      link : '/#heritage'
+      link : '/#since-1968'
     },
     {
       title : 'material',
@@ -27,11 +27,11 @@ const content = {
    helplinks : [
     {
       title : 'assembly guides',
-      link : '/#guides'
+      link : '/assembly-guides'
     },
     {
       title : 'recycling',
-      link : '/#recycling'
+      link : '/recycling'
     },
     {
       title : 'contact',
