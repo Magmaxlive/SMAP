@@ -10,7 +10,7 @@ const faqs: { q: string; a: string }[] = [
   },
   {
     q: 'How long does assembly take?',
-    a: 'Most pieces slot together in under 10 minutes. There are no screws, glue or tools, just tabs and slots, with a printed guide in the box.',
+    a: 'Most pieces slot together in under 15 minutes. There are no screws, glue or tools, just tabs and slots, with a printed guide in the box.',
   },
   {
     q: 'What happens if it gets wet?',

@@ -10,7 +10,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const { siteUrl } = getPublicConfig()
   const [products, collections] = await Promise.all([getProducts(), getCollections()])
 
-  const staticPages = ['', '/shop', '/collections', '/contact'].map((path) => ({
+  const staticPages = ['', '/shop', '/collections', '/contact', '/assembly-guides', '/recycling'].map((path) => ({
     url: `${siteUrl}${path}`,
     changeFrequency: 'weekly' as const,
     priority: path === '' ? 1 : 0.8,

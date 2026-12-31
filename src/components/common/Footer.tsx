@@ -27,11 +27,11 @@ const content = {
    helplinks : [
     {
       title : 'assembly guides',
-      link : '/#guides'
+      link : '/assembly-guides'
     },
     {
       title : 'recycling',
-      link : '/#recycling'
+      link : '/recycling'
     },
     {
       title : 'contact',
