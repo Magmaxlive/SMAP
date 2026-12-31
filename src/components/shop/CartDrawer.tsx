@@ -1,11 +1,10 @@
 'use client'
 
-import { useEffect, useState } from 'react'
+import { useEffect } from 'react'
 import Image from 'next/image'
 import Link from 'next/link'
 import { ArrowRight, X } from 'lucide-react'
 import { useCart } from '@/context/CartContext'
-import { getVariantStock } from '@/lib/shopify/cart'
 import { getPublicConfig } from '@/lib/shopify/config'
 import { formatMoney } from '@/lib/shopify/normalize'
 import type { CartLine } from '@/lib/shopify/types'
@@ -19,20 +18,11 @@ function checkoutHref(checkoutUrl: string) {
 
 const Line = ({ line }: { line: CartLine }) => {
   const { updateItem, removeItem, loading, setCartOpen } = useCart()
-  const [limit, setLimit] = useState<string | null>(null)
 
-  const change = async (qty: number) => {
-    setLimit(null)
-    if (qty > line.quantity) {
-      // Live stock check so the customer can't go past what's left
-      const stock = await getVariantStock(line.variantId).catch(() => null)
-      if (stock && (!stock.availableForSale || (stock.quantityAvailable !== null && qty > stock.quantityAvailable))) {
-        setLimit(stock.availableForSale ? `Only ${stock.quantityAvailable} available` : 'Sold out')
-        return
-      }
-    }
-    await updateItem(line.id, qty)
-  }
+  // No stock pre-check here: the Storefront API reports a stale quantity for untracked variants
+  // (e.g. "1" left over from before tracking was turned off). Shopify's cart enforces real limits
+  // itself, capping tracked lines, and CartContext then shows "Only X available".
+  const change = (qty: number) => updateItem(line.id, qty)
 
   const href = `/shop/${line.product.handle}${line.color ? `?color=${encodeURIComponent(line.color.toLowerCase())}` : ''}`
 
@@ -66,7 +56,6 @@ const Line = ({ line }: { line: CartLine }) => {
             Remove
           </button>
         </div>
-        {limit && <p className="text-xs text-muted">{limit}</p>}
       </div>
     </li>
   )

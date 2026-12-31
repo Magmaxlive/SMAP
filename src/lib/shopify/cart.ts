@@ -1,6 +1,6 @@
 // Client-safe cart calls (Storefront API, public token). Never cached.
 
-import { normalizeCart, storefrontStockLimit, type RawCart } from './normalize'
+import { normalizeCart, type RawCart } from './normalize'
 import {
   CART_CREATE,
   CART_LINES_ADD,
@@ -8,7 +8,6 @@ import {
   CART_LINES_UPDATE,
   CART_SET_COUNTRY,
   GET_CART,
-  GET_VARIANT_STOCK,
 } from './queries/cart'
 import { SHOP_COUNTRY } from './config'
 import { storefrontFetch } from './storefront'
@@ -67,16 +66,4 @@ export async function updateCartLines(cartId: string, lines: { id: string; quant
 export async function removeCartLines(cartId: string, lineIds: string[]): Promise<Cart> {
   const data = await storefrontFetch<{ cartLinesRemove: CartPayload }>(CART_LINES_REMOVE, { cartId, lineIds })
   return unwrap(data.cartLinesRemove)
-}
-
-/** Live stock for one variant. quantityAvailable null = not tracked (unlimited). */
-export async function getVariantStock(
-  variantId: string,
-): Promise<{ availableForSale: boolean; quantityAvailable: number | null } | null> {
-  const data = await storefrontFetch<{
-    node: { availableForSale: boolean; quantityAvailable: number | null } | null
-  }>(GET_VARIANT_STOCK, { id: variantId })
-  if (!data.node) return null
-  const { availableForSale, quantityAvailable } = data.node
-  return { availableForSale, quantityAvailable: storefrontStockLimit(availableForSale, quantityAvailable) }
 }

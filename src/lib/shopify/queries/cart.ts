@@ -69,9 +69,3 @@ export const CART_LINES_REMOVE = /* GraphQL */ `
     cartLinesRemove(cartId: $cartId, lineIds: $lineIds) { cart { ...CartFields } ${USER_ERRORS} }
   }
 `
-
-export const GET_VARIANT_STOCK = /* GraphQL */ `
-  query GetVariantStock($id: ID!) {
-    node(id: $id) { ... on ProductVariant { availableForSale quantityAvailable } }
-  }
-`
