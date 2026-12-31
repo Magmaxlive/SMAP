@@ -1,14 +1,15 @@
 'use client'
 
 import { useCart } from '@/context/CartContext'
+import { ShoppingBag } from 'lucide-react'
 
-const CartButton = () => {
+const CartButton = ({ className = '' }: { className?: string }) => {
   const { itemCount, setCartOpen } = useCart()
   return (
     <button
       type="button"
       onClick={() => setCartOpen(true)}
-      className="capitalize font-medium hover:underline underline-offset-8 cursor-pointer"
+      className={`capitalize flex items-center font-medium hover:underline underline-offset-8 cursor-pointer ${className}`}
       aria-label={`Open cart, ${itemCount} item${itemCount === 1 ? '' : 's'}`}
     >
       cart
