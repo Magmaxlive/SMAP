@@ -5,6 +5,10 @@ interface links {
 
 export const PageLinks : links [] = [
     {
+        link : '/',
+        label : 'home'
+    },
+    {
         link : '/shop',
         label : 'shop'
     },
@@ -16,10 +20,7 @@ export const PageLinks : links [] = [
         link : '/#material',
         label : 'material'
     },
-    {
-        link : '/#since-1968',
-        label : 'since 1968'
-    },
+   
 ]
 
 export const cartLinks : links [] = [
