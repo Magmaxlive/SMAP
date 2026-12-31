@@ -68,7 +68,7 @@ const timeline = [
 
 const GallerySection = () => {
   return (
-    <div className='py-15 px-8 bg-paper-2 overflow-x-clip'>
+    <div className='py-15 px-8 bg-paper-2 overflow-x-clip scroll-mt-22' id='since-1968'>
         <div className="max-w-7xl mx-auto flex flex-col gap-10">
             <div className='grid grid-cols-1 sm:grid-cols-2 gap-10'>
                 <h1 className="font-black font-display text-[clamp(4rem,8vw,8rem)] leading-[0.9] capitalize tracking-tighter">

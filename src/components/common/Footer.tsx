@@ -11,7 +11,7 @@ const content = {
   aboutlinks : [
     {
       title : 'since 1968',
-      link : '/#heritage'
+      link : '/#since-1968'
     },
     {
       title : 'material',

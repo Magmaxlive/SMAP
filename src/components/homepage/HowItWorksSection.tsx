@@ -27,7 +27,7 @@ const steps = [
 
 const HowItWorksSection = () => {
   return (
-    <div className='py-20 px-8'>
+    <div className='py-20 px-8 scroll-mt-22' id='how-it-works'>
         <div className="max-w-7xl mx-auto grid grid-cols-1 tablet:grid-cols-2 gap-12">
             <div className="relative aspect-[5/4] tablet:aspect-[4/5] tablet:sticky tablet:top-32 tablet:self-start">
                 <Image src='/images/assembly.webp' fill alt='assembly' className='absolute object-cover' />
